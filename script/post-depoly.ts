@@ -1,1 +1,1 @@
-console.log('post deploy');
+console.log('post deploy', JSON.stringify(process.env, null, 2));

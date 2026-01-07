@@ -42,13 +42,28 @@ async function startTestSuite(config: StartConfig) {
 
 async function main() {
   try {
+    if (process.env.WORKERS_CI_BRANCH !== "main") {
+      console.log("Not main branch, skipping");
+      return;
+    }
+    const token = process.env.SHIPLIGHT_API_TOKEN;
     const testSuiteID = process.env.TEST_SUITE_ID?.split(",");
+
+    if(!token) {
+      console.log("SHIPLIGHT_API_TOKEN is not set, skipping");
+      return;
+    }
+    if(!testSuiteID) {
+      console.log("TEST_SUITE_ID is not set, skipping");
+      return;
+    }
 
     if (testSuiteID) {
       for (const id of testSuiteID) {
         console.log(`Starting test suite ${id}`);
         startTestSuite({
           testSuiteID: id.trim(),
+          token,
         }).catch((error) => {
           console.error(error);
         });

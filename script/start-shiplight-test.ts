@@ -28,7 +28,7 @@ async function startTestSuite(config: StartConfig) {
       body: JSON.stringify({
         environment: { id: environmentID, url: environmentURL },
         testContext: {},
-        trigger: "CICD",
+        trigger: "GITHUB_ACTION",
       }),
     }
   );

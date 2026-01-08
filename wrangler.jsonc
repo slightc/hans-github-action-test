@@ -1,7 +1,5 @@
 {
     "name": "hans-github-action-test",
     "compatibility_date": "2026-01-06",
-    "assets": {
-        "directory": "./dist"
-    }
+    "pages_build_output_dir": "dist"
 }
